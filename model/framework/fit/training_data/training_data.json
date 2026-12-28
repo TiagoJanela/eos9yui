@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos9yui",
+  "slug": "natural-product-likeness",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The labels say which database a molecule came from: COCONUT (natural product) or ZINC (synthetic). The served model is one of five folds and was trained on 484,280 of these 632,225 rows.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "membership",
+  "negatives": "borrowed",
+  "training_subset": "superset",
+  "n_trained": 484280,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "np_score",
+      "status": "extracted",
+      "file": "data/np_score.csv",
+      "n_rows": 632225,
+      "n_positives": 419441,
+      "label_type": "binary",
+      "label_rule": "1 = natural product (COCONUT), 0 = synthetic molecule (ZINC)",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 2,
+      "source": "https://datastore.uni-muenster.de/api/records/k0ha4-b0245/files/data.zip/content",
+      "source_key": "data/coconut_synthetic.csv in the zip; columns smiles and is_np",
+      "dataset_url": "https://doi.org/10.17879/50059658640",
+      "data_license": "CC-BY-4.0 AND NOASSERTION",
+      "data_license_source": "https://doi.org/10.17879/50059658640",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "December review reproduced fold 0 from the authors' index file: 484,280 rows. Same labels as eos6tg8 (membership, borrowed)",
+      "note": "632,225 compounds, 419,441 natural products (COCONUT) / 212,784 synthetics (ZINC). This is the PRE-FILTER pool; the paper's final set (394,939 + 210,412) is produced at training time by to_keep_molecules.pkl, which removes external-validation molecules and ships in the same deposit; 2 SMILES unparseable by RDKit (kept)"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
